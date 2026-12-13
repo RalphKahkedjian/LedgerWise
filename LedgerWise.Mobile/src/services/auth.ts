@@ -1,5 +1,5 @@
 import { api } from "./api";
-import * as SecureStore from "expo-secure-store"
+import * as SecureStore from "./storage";
 import {jwtDecode} from "jwt-decode"
 
 type UserClaims = {
@@ -103,15 +103,15 @@ export async function login(
     throw new Error("No authentication token received");
   }
 
-  await SecureStore.setItemAsync("auth_token", token);
+  await SecureStore.setItem("auth_token", token);
 
   return token;
 }
 
 export async function getStoredToken(): Promise<string | null> {
-  return await SecureStore.getItemAsync("auth_token");
+  return await SecureStore.getItem("auth_token");
 }
 
 export async function logout(): Promise<void> {
-  await SecureStore.deleteItemAsync("auth_token");
+  await SecureStore.deleteItem("auth_token");
 }

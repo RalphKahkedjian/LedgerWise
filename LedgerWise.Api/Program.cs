@@ -19,7 +19,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy("AllowReact", policy =>
     {
         policy
-            .WithOrigins("http://localhost:5000","http://localhost:5173","http://localhost:5174")
+            .WithOrigins("http://localhost:5000","http://localhost:5173","http://localhost:5174","http://localhost:8081")
             .AllowAnyHeader()
             .AllowAnyMethod();
     });
@@ -60,7 +60,10 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 app.UseCors("AllowReact");
 app.UseAuthentication();
 app.UseAuthorization();
